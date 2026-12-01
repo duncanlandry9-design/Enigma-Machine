@@ -366,6 +366,20 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 16px 32px; }
 .explain .li-in::marker { color: var(--path-in); }
 .explain .li-out::marker { color: var(--path-out); }
 .explain .empty { color: var(--ink-soft); margin: 0; }
+
+/* the wiring tables show every contact of a rotor, with the letter's path picked out in colour. */
+.explain .wiring-opt { margin-top: 14px; font-size: 15px; }
+.wiring-intro { font-size: 14px; color: var(--ink-soft); margin: 10px 0 4px; }
+.wiring-block { margin-top: 14px; }
+.wiring-block h4 { margin: 0 0 6px; font-size: 16px; }
+.wiring-block h4 .muted { font-weight: 400; font-size: 14px; }
+.wiring-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.wiring-table { border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+.wiring-table th { position: sticky; left: 0; background: var(--card); text-align: left; font-family: var(--font); font-weight: 600; font-size: 12px; white-space: nowrap; padding: 3px 8px 3px 2px; color: var(--ink-soft); }
+.wiring-table td { width: 22px; min-width: 22px; text-align: center; padding: 3px 0; border: 1px solid var(--card-line); }
+.wiring-table td.hl-in { background: var(--path-in); color: #1b1200; font-weight: 700; }
+.wiring-table td.hl-out { background: var(--path-out); color: #04202f; font-weight: 700; }
+.wiring-note { font-size: 13.5px; margin: 6px 0 0; }
 .ex-svg-text { fill: var(--ink-soft); font-family: var(--mono); font-size: 11px; }
 .ex-svg-head { fill: var(--ink); font-family: var(--font); font-size: 12px; font-weight: 600; }
 .ex-svg-sub { fill: var(--ink-soft); font-family: var(--font); font-size: 10px; }

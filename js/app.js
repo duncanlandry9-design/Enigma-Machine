@@ -43,7 +43,8 @@
     selectedSocket: null,
     textResults: [],
     textSelected: -1,
-    heldKey: null
+    heldKey: null,
+    wiring: false
   };
 
   function loadSettings() {
@@ -511,6 +512,74 @@
     });
     grid.appendChild(ol);
     panel.appendChild(grid);
+
+    var opt = el('input', { type: 'checkbox', id: 'wiringToggle' });
+    opt.checked = state.wiring;
+    opt.addEventListener('change', function () { state.wiring = opt.checked; renderExplain(); });
+    panel.appendChild(el('label', { class: 'check wiring-opt' }, [opt, ' Show the wiring inside each rotor as a table']));
+    if (state.wiring) panel.appendChild(buildWiringTables(r));
+  }
+
+  /** builds one table per rotor and one for the reflector, with the letter's way in and way back highlighted. */
+  function buildWiringTables(r) {
+    var box = el('div', { class: 'wiring' });
+    box.appendChild(el('p', { class: 'wiring-intro', text: 'Each column is one of the 26 contacts. Going in, the current enters a rotor on its right side, is shifted by the rotor\'s offset (window letter minus ring letter) to a contact on the turning core, follows the fixed wire, and is shifted back as it leaves on the left. On the way back it runs the same table from the bottom row up. The amber column is the way in and the blue column is the way back.' }));
+    var n = state.settings.rotors.length;
+    for (var slot = n - 1; slot >= 0; slot--) {
+      var pin = null, pout = null;
+      r.path.forEach(function (p) {
+        if (p.stage === 'rotor' && p.slot === slot) { if (p.direction === 'in') pin = p; else pout = p; }
+      });
+      if (pin && pout) box.appendChild(rotorTable(pin, pout, slot, n));
+    }
+    var refl = r.path.filter(function (p) { return p.stage === 'reflector'; })[0];
+    if (refl) box.appendChild(reflectorTable(refl));
+    return box;
+  }
+
+  function rotorTable(pin, pout, slot, n) {
+    var wiring = E.ROTORS[pin.rotor].wiring;
+    var shift = (pin.position - pin.ring + 26) % 26;
+    var rows = [[], [], [], []];
+    for (var x = 0; x < 26; x++) {
+      var contact = (x + shift) % 26;
+      var wired = E.toIndex(wiring[contact]);
+      rows[0].push(x); rows[1].push(contact); rows[2].push(wired); rows[3].push((wired - shift + 26) % 26);
+    }
+    var labels = ['Enters on the right', 'Core contact', 'Wired to', 'Leaves on the left'];
+    var title = slotNames(n)[slot] + ' rotor ' + pin.rotor;
+    var info = 'window ' + E.toChar(pin.position) + ', ring ' + E.toChar(pin.ring) + ', offset ' + shift;
+    var note = 'In: ' + E.toChar(pin.from) + ' → contact ' + E.toChar(pin.contact) + ' → wire to ' + E.toChar(pin.wired) + ' → out as ' + E.toChar(pin.to) +
+      '. Back: ' + E.toChar(pout.from) + ' enters on the left, so it follows the column where the bottom row is ' + E.toChar(pout.from) + ' and comes out on the right as ' + E.toChar(pout.to) + '.';
+    return wiringBlock(title, info, labels, rows, pin.from, pout.to, note);
+  }
+
+  function reflectorTable(p) {
+    var map = state.settings.reflector === 'D'
+      ? E.buildUkwD(state.settings.ukwd)
+      : E.REFLECTORS[state.settings.reflector].wiring.split('').map(E.toIndex);
+    var rows = [[], []];
+    for (var x = 0; x < 26; x++) { rows[0].push(x); rows[1].push(map[x]); }
+    var note = 'The reflector does not turn and simply swaps letters in pairs, so ' + E.toChar(p.from) + ' comes back as ' + E.toChar(p.to) + ' and the current starts its way back.';
+    return wiringBlock('Reflector ' + p.label, 'fixed, never turns', ['Comes in as', 'Goes back as'], rows, p.from, -1, note, true);
+  }
+
+  // the reflector uses one column, with the way in on its top cell and the way back on its bottom cell.
+  function wiringBlock(title, info, labels, rows, colIn, colOut, note, split) {
+    var table = el('table', { class: 'wiring-table' });
+    rows.forEach(function (row, ri) {
+      var tr = el('tr', {}, [el('th', { scope: 'row', text: labels[ri] })]);
+      row.forEach(function (v, x) {
+        var cls = x === colIn ? (split && ri > 0 ? 'hl-out' : 'hl-in') : (x === colOut ? 'hl-out' : '');
+        tr.appendChild(el('td', { class: cls, text: E.toChar(v) }));
+      });
+      table.appendChild(tr);
+    });
+    return el('div', { class: 'wiring-block' }, [
+      el('h4', {}, [title + ' ', el('span', { class: 'muted', text: '(' + info + ')' })]),
+      el('div', { class: 'wiring-scroll' }, [table]),
+      el('p', { class: 'wiring-note', text: note })
+    ]);
   }
 
   /** draws the signal path as columns for the keys, plugboard, entry wheel, rotors and reflector. */
