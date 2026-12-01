@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enigma Machine</title>
+  <meta name="description" content="A working simulation of the German Enigma I, M3 and M4 cipher machines, including UKW-D and the Enigma Uhr.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chrome.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="logo" class="logo-slot" role="img" aria-label="Enigma"></span>
+      <span class="brand-model" id="modelName"></span>
+    </div>
+    <div class="top-controls">
+      <div class="seg" role="group" aria-label="Input mode">
+        <button type="button" data-mode="machine" class="on">Machine</button>
+        <button type="button" data-mode="text">Text</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="explainToggle"><span class="toggle-track"><span class="toggle-thumb"></span></span>Explain</label>
+      <button type="button" class="btn btn-brass" id="settingsBtn">Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="machine" id="machine" aria-label="Enigma machine">
+      <div class="machine-inner">
+        <div class="rotor-bay">
+          <div class="ukw-plate" id="ukwPlate" title="Reflector (Umkehrwalze)"></div>
+          <div class="rotors" id="rotors"></div>
+          <div class="uhr-mini" id="uhrMini" hidden></div>
+        </div>
+
+        <div class="warning" id="machineWarning" hidden></div>
+
+        <div id="machineView">
+          <div class="lampboard" id="lampboard" aria-live="polite"></div>
+          <div class="keyboard" id="keyboard"></div>
+        </div>
+
+        <div id="textView" class="textview" hidden>
+          <label class="field-label" for="textIn">Message to encrypt or decrypt</label>
+          <textarea id="textIn" rows="4" spellcheck="false" placeholder="Type or paste a message. Letters only; X was the usual word separator."></textarea>
+          <div class="text-opts">
+            <label class="check"><input type="checkbox" id="group5" checked> Group output in fives</label>
+            <span class="muted">Starts from rotor positions <b id="textStart"></b></span>
+          </div>
+          <div class="field-label">Output <span class="muted" id="textHint"></span></div>
+          <div id="textOut" class="text-out" aria-live="polite"></div>
+          <div class="row-btns">
+            <button type="button" class="btn" id="copyText">Copy output</button>
+            <button type="button" class="btn" id="clearText">Clear</button>
+          </div>
+        </div>
+
+        <div class="plugboard-wrap" id="plugboardWrap">
+          <div class="plug-header">
+            <span class="plate-label">Steckerbrett</span>
+            <span class="plug-hint" id="plugHint">Click two sockets to connect a cable. Click a plugged socket to remove it.</span>
+          </div>
+          <div class="plugboard" id="plugboard"></div>
+          <svg class="cables" id="cables" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </section>
+
+    <details class="extras" id="extras">
+      <summary>
+        <span class="extras-title" id="extrasTitle">Paper tape</span>
+        <span class="extras-preview" id="extrasPreview"></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="extras-body">
+        <section class="tape" id="tapeSection" aria-label="Paper tape">
+          <div class="tape-rows">
+            <div class="tape-row"><span class="tape-label">In</span><div class="tape-text" id="tapeIn"></div></div>
+            <div class="tape-row"><span class="tape-label">Out</span><div class="tape-text out" id="tapeOut"></div></div>
+          </div>
+          <div class="row-btns">
+            <button type="button" class="btn" id="resetBtn" title="Turn the rotors back to their start positions and clear the tape">Reset to start</button>
+            <button type="button" class="btn" id="copyTape">Copy output</button>
+          </div>
+        </section>
+        <section class="explain" id="explainPanel" hidden aria-label="Letter explanation"></section>
+      </div>
+    </details>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Settings" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <h2>Machine settings</h2>
+      <button type="button" class="btn icon" id="closeDrawer" aria-label="Close settings">✕</button>
+    </div>
+    <div class="drawer-body" id="settingsForm"></div>
+  </aside>
+
+  <script src="js/enigma.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

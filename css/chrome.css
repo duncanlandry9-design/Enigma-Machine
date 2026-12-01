@@ -1,0 +1,73 @@
+/* this file styles the page around the machine in an early-2010s carved wood and ivory look. */
+
+/* the page background tiles the wood texture. */
+body {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 214, 160, .13), rgba(0, 0, 0, .55) 95%),
+    url("../images/wood.png");
+  background-size: auto, 280px 280px;
+  background-attachment: fixed, scroll;
+  background-color: #2c2119;
+}
+
+/* the top bar holds the logo, the mode switch and the settings button on one line. */
+.topbar { position: relative; flex-wrap: nowrap; }
+@media (max-width: 1000px) { .topbar { flex-wrap: wrap; } }
+.brand { align-items: center; }
+.brand-model { text-shadow: 0 1px 1px rgba(0,0,0,.6); }
+
+/* the logo is a rotor emblem beside carved letterpress lettering. */
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; user-select: none; }
+.logo-carved svg { width: 46px; height: 46px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.6)); }
+.logo-carved .stack { display: flex; flex-direction: column; line-height: 1; }
+.logo-carved .word {
+  font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 30px; letter-spacing: .22em;
+  color: #24130a;
+  text-shadow: 0 1px 0 rgba(255, 222, 175, .5), 0 -1px 1px rgba(0,0,0,.95), 0 0 1px rgba(0,0,0,.6);
+}
+.logo-carved small { margin-top: 4px; font-size: 9.5px; letter-spacing: .5em; text-transform: uppercase; color: #e3c48c; text-shadow: 0 1px 1px rgba(0,0,0,.8); }
+
+/* this is a glossy on/off switch*/
+.toggle-track {
+  width: 46px; height: 24px; border-radius: 12px;
+  background: linear-gradient(180deg, #2a1d13, #4a3524);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.12);
+}
+.toggle-thumb {
+  top: 2px; left: 2px; width: 20px; height: 20px;
+  background: linear-gradient(180deg, #ffffff, #d7d2c8);
+  box-shadow: 0 1px 3px rgba(0,0,0,.6), inset 0 -1px 0 rgba(0,0,0,.15);
+}
+.toggle input:checked + .toggle-track { background: linear-gradient(180deg, #b77a12, #f3b844); }
+.toggle input:checked + .toggle-track .toggle-thumb { transform: translateX(22px); }
+.toggle { text-shadow: 0 1px 1px rgba(0,0,0,.6); color: var(--ink); }
+
+/* buttons and the mode switch look like ivory keys.*/
+.btn, .seg {
+  border: 1px solid #6b5a3e;
+  background: linear-gradient(180deg, #fffdf5, #efe6cf 55%, #e2d5b5);
+  color: #2c2214; text-shadow: 0 1px 0 #fff;
+  box-shadow: inset 0 1px 0 rgba(255,230,190,.1), 0 2px 6px rgba(0,0,0,.35);
+}
+.seg button.on { background: linear-gradient(180deg, #d8c79e, #c2ae7f); color: var(--plate-ink); box-shadow: inset 0 2px 4px rgba(80,60,20,.45); }
+
+/* the dropdown and the settings drawer are cream paper panels.*/
+.extras, .drawer {
+  --card: #f3ead3; --card-line: #c8b68e; --ink: #2b2217; --ink-soft: #6d5d45; --page: #fffaf0; --page-2: #e6dabd; --accent: #7a4e17;
+  background:
+    repeating-linear-gradient(0deg, rgba(120,95,50,.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120,95,50,.04) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f8f1de, #eadfc2) !important;
+  border-color: #8a7550 !important;
+  color: var(--ink);
+}
+.drawer { box-shadow: inset 0 1px 0 rgba(255,230,190,.1), 0 2px 6px rgba(0,0,0,.35); }
+.extras { box-shadow: 0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12) !important; }
+.drawer select, .drawer input[type="text"], .drawer input[type="number"], .drawer .model-card { background: #fffaf0; color: #2b2217; }
+.explain .letter { background: #e2d3ae; }
+
+/* these rules shrink the logo on small screens.*/
+@media (max-width: 720px) {
+  .logo-carved .word { font-size: 23px; }
+  .logo-carved svg { width: 34px; height: 34px; }
+}
