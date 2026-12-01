@@ -268,6 +268,21 @@ main { max-width: 1040px; margin: 0 auto; padding: 0 16px 32px; }
 .text-out .ch.sel { background: var(--path-in); color: #1b1200; }
 .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .textview .btn { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.2); color: var(--panel-ink); }
+.translate-opt { margin-left: auto; font-size: 14px; color: var(--panel-ink); }
+
+/* the translation of a real message is printed like a decoded signal slip. */
+.translation {
+  margin-top: 12px; padding: 14px 16px; border-radius: 6px;
+  background: repeating-linear-gradient(0deg, rgba(120,95,50,.06) 0 1px, transparent 1px 26px), var(--textarea-bg);
+  color: var(--textarea-ink);
+  box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6);
+  line-height: 1.55;
+}
+.translation h4 { margin: 0 0 2px; font-family: Georgia, "Times New Roman", serif; font-size: 17px; }
+.translation .tr-label { display: block; margin-top: 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6d5d45; }
+.translation .tr-german { font-family: var(--mono); font-size: 15px; }
+.translation .tr-english { font-size: 16px; }
+.translation .tr-note { margin: 10px 0 0; font-size: 13px; color: #5a4c38; }
 
 /* these rules style the plugboard. */
 .plugboard-wrap {
@@ -408,4 +423,3 @@ select, input[type="text"], input[type="number"] {
   .explain .ex-grid { grid-template-columns: 1fr; }
   .topbar { padding-top: 12px; }
   
-}

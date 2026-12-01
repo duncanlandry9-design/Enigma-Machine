@@ -382,7 +382,7 @@
     out.innerHTML = '';
     state.textResults = [];
     var letters = E.cleanLetters($('textIn').value);
-    if (!state.machine) { $('textHint').textContent = ''; return; }
+    if (!state.machine) { $('textHint').textContent = ''; renderTranslation('', ''); return; }
     var m = new E.Machine(state.settings);
     var grouped = $('group5').checked;
     var group = out;
@@ -399,10 +399,28 @@
       }));
     });
     if (state.textSelected >= state.textResults.length) state.textSelected = -1;
+    renderTranslation(letters, state.textResults.map(function (r) { return r.output; }).join(''));
     $('textHint').textContent = letters.length
       ? '· ' + letters.length + ' letters' + (state.explain ? ' · click a letter to explain it' : '')
       : '';
     renderExplain();
+  }
+
+  // this shows the translation option when the message in text mode is one of the real wartime messages.
+  function renderTranslation(input, output) {
+    var match = null;
+    PRESETS.forEach(function (p) { if (p.plain && (output === p.plain || input === p.plain)) match = p; });
+    $('translateOpt').hidden = !match;
+    var box = $('translation');
+    box.hidden = !match || !$('showTranslation').checked;
+    box.innerHTML = '';
+    if (!match) return;
+    box.appendChild(el('h4', { text: match.title }));
+    box.appendChild(el('span', { class: 'tr-label', text: 'German' }));
+    box.appendChild(el('div', { class: 'tr-german', text: match.german }));
+    box.appendChild(el('span', { class: 'tr-label', text: 'English' }));
+    box.appendChild(el('div', { class: 'tr-english', text: match.english }));
+    box.appendChild(el('p', { class: 'tr-note', text: match.notes }));
   }
 
   function textOutputString() {
@@ -725,6 +743,10 @@
       note: 'German Army, Enigma I. Message key BLA.',
       settings: { model: 'I', reflector: 'B', rotors: ['II', 'IV', 'V'], rings: [1, 20, 11], positions: [1, 11, 0],
         plugboard: 'AV BS CG DL FU HZ IN KM OW RX', ukwd: E.UKWD_DEFAULT, uhr: { enabled: false, setting: 0 } },
+      plain: 'AUFKLXABTEILUNGXVONXKURTINOWAXKURTINOWAXNORDWESTLXSEBEZXSEBEZXUAFFLIEGERSTRASZERIQTUNGXDUBROWKIXDUBROWKIXOPOTSCHKAXOPOTSCHKAXUMXEINSAQTDREINULLXUHRANGETRETENXANGRIFFXINFXRGTX',
+      german: 'Aufkl. Abteilung von Kurtinowa, Kurtinowa, nordwestl. Sebez, Sebez, auf Fliegerstraße Richtung Dubrowki, Dubrowki, Opotschka, Opotschka. Um 18:30 Uhr angetreten. Angriff Inf. Rgt. …',
+      english: 'Reconnaissance unit from Kurtinowa, northwest of Sebezh, on the flight corridor towards Dubrowki and Opochka. Set off at 18:30. Attack by the infantry regiment…',
+      notes: 'This is the first part of a two-part report from the first weeks of the invasion of the Soviet Union, and the sentence carries on in the second part. Place names were sent twice so a garbled letter could not change them. X stands for a space or full stop, Q for CH, and SZ for ß.',
       text: 'EDPUD NRGYS ZRCXN UYTPO MRMBO FKTBZ REZKM LXLVE FGUEY SIOZV EQMIK UBPMM YLKLT TDEIS MDICA GYKUA CTCDO MOHWX MUUIA UBSTS LRNBZ SZWNR FXWFY SSXJZ VIJHI DISHP RKLKA YUPAD TXQSP INQMA TLPIF SVKDA SCTAC DPBOP VHJK'
     },
     {
@@ -732,6 +754,10 @@
       note: 'Enigma I with the rewirable reflector. First 40 letters.',
       settings: { model: 'I', reflector: 'D', rotors: ['I', 'II', 'V'], rings: [15, 11, 23], positions: [11, 14, 20],
         plugboard: 'AJ CP DO FU GI MX QZ RW SV TY', ukwd: 'AV BO CT DM EZ FN GX HQ IS KR LU PW', uhr: { enabled: false, setting: 0 } },
+      plain: 'FOLGENDEBEGRIFFEFUERDIEVERSQIEDENENEINSA',
+      german: 'Folgende Begriffe für die verschiedenen Einsa…',
+      english: 'The following terms for the various operations…',
+      notes: 'Only the first 40 letters of this Luftwaffe signal are included, so the sentence stops partway through a word. Q stands for CH, as in VERSQIEDENEN for verschiedenen.',
       text: 'KTZDY UXZIP BGGNL PHSBC GBJLM OJWJU YHXPY FKYUV'
     },
     {
@@ -739,6 +765,10 @@
       note: 'Kriegsmarine, Enigma M4 with Beta and thin reflector B.',
       settings: { model: 'M4', reflector: 'B-thin', rotors: ['Beta', 'II', 'IV', 'I'], rings: [0, 0, 0, 21], positions: [21, 9, 13, 0],
         plugboard: 'AT BL DF GJ HM NW OP QY RZ VX', ukwd: E.UKWD_DEFAULT, uhr: { enabled: false, setting: 0 } },
+      plain: 'VONVONJLOOKSJHFFTTTEINSEINSDREIZWOYYQNNSNEUNINHALTXXBEIANGRIFFUNTERWASSERGEDRUECKTYWABOSXLETZTERGEGNERSTANDNULACHTDREINULUHRMARQUANTONJOT',
+      german: 'Von von „Looks“. FT 1132/19. Inhalt: Bei Angriff unter Wasser gedrückt, Wabos. Letzter Gegnerstand 08:30 Uhr, Mar. Qu. AJ …',
+      english: 'From Looks. Radio signal 1132/19. Contents: forced to dive during the attack, depth charges. Last enemy position at 08:30, naval grid square AJ…',
+      notes: 'Kapitänleutnant Hartwig Looks commanded U-264, and the M4 Project broke this signal in 2006. The full message goes on to give the grid number, course and weather, but only the first 137 letters are included here. FT means Funktelegramm (radio signal), Wabos means Wasserbomben (depth charges) and Mar. Qu. means Marinequadrat (naval grid square).',
       text: 'NCZWV USXPN YMINH ZXMQX SFWXW LKJAH SHNMC OCCAK UQPMK CSMHK SEINJ USBLK IOSXC KUBHM LLXCS JUSRR DVKOH ULXWC CBGVL IYXEO AHXRH KKFVD REWEZ LXOBA FGYUJ QUKGR TVUKA ME'
     }
   ];
@@ -811,6 +841,7 @@
     $('clearText').addEventListener('click', function () { $('textIn').value = ''; state.textSelected = -1; runText(); });
     $('textIn').addEventListener('input', function () { runText(); });
     $('group5').addEventListener('change', runText);
+    $('showTranslation').addEventListener('change', runText);
     $('textOut').addEventListener('click', function (ev) {
       var t = ev.target.closest('.ch');
       if (!t) return;
